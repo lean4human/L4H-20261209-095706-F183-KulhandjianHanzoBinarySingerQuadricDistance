@@ -24,6 +24,30 @@
           "value": "确定所有维数下的最小距离都为 2，可刻画二元 Singer 二次曲面码族的检错能力上限。"
         }
       },
+      "review": {
+        "boundary_cases": "At d = 2 the length is seven, and the fixed indices zero and one are distinct. The trace and circulant definitions apply to even and odd dimensions without any d-parity hypothesis.",
+        "correspondence": {
+          "conclusion": "The cross-correlation is all ones, every distinct Z pair commutes with the stabilizers, Z₀Z₁ is a weight-two logical operator, and all logical representatives have weight at least two.",
+          "correspondence": "The two indicators, check blocks, row space, centralizer and weight unfold to the paper's definitions. The explicit witness and the bound express the attained minimum, with the universal commutation consequence retained.",
+          "definitions": "Appendix A gives the finite-field trace indicators and the first-column circulant convention. Section V.A gives H, its row space and centralizer. Section VII.G uses the support across physical positions for Pauli weight.",
+          "hypotheses": "The construction is binary, with integer d ≥ 2 and an arbitrary primitive α in GF(2^(d+1)). Its exact order is the projective length 2^(d+1) − 1.",
+          "reviewer": "site-review-j0ZO1sGiqbacfxVii-WnQw8RusmXeUvA84p6CPellYs",
+          "scope": "The binary claim is §VII.E Conjecture 24. Remark 21 singles out odd d within the same question. The odd-prime d = 2 distance upper and lower bounds in Conjectures 25 and 27 have their own scope.",
+          "source_statement": "arXiv:2610.02392v1, §VII.E, p. 19, Conjecture 24 extending Proposition 23. §X, p. 27, “General-d q = 2 ceiling”."
+        },
+        "dependencies": "The target uses Mathlib finite-field trace and circulants. The proof wrapper uses the fixed TrureTuring result and counts the two support positions.",
+        "domains": "Dimensions and weights are natural numbers, α is in the degree-d+1 binary field, positions lie in Fin n, and check-matrix entries and Pauli coordinates lie in ZMod 2.",
+        "evidence": {
+          "audit_sha256": "9232762c24b48dc17a1146a71397cab2671a8fd11731eeee39d9dd20223eaf23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37b7e4fb3950e4a6aceb0fc03530532780f09bd0064f785770306d2d2d0f6418"
+        },
+        "nonvacuity": "The finite field has a cyclic multiplicative group with a generator at every d ≥ 2. The weight-two witness makes the centralizer outside the row space nonempty.",
+        "preparer": "site-publication-edea48ef946ca44c33738c8c1923e691f89473d7",
+        "reviewer": "site-review-j0ZO1sGiqbacfxVii-WnQw8RusmXeUvA84p6CPellYs",
+        "source_sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df",
+        "target_digest": "2be986c17366f7a3b20ac9e880454ed9cbc8818fe655a563630856065d48eb23"
+      },
       "source": {
         "authors": [
           "Michel Kulhandjian",
@@ -35,7 +59,7 @@
         "revision": "edea48ef946ca44c33738c8c1923e691f89473d7",
         "sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2be986c17366f7a3b20ac9e880454ed9cbc8818fe655a563630856065d48eb23"
     }
   }
