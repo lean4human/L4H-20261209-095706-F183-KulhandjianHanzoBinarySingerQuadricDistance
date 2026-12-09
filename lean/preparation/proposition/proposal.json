@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$ and every primitive element $\\alpha$ of $K=\\mathbb F_{2^{d+1}}$",
+      "id": "binary-field-and-primitive-element",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ α : SingerQuadricBinary.K d, orderOf α = SingerQuadricBinary.length d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binary indicators $(\\tau_H)_i$ and $(\\tau_Q)_i$ are $1$ exactly when $\\operatorname{Tr}(\\alpha^i)=0$ and $\\operatorname{Tr}(\\alpha^{3i})=0$, respectively.",
+      "id": "trace-indicators",
+      "lean_fragment": "noncomputable def SingerQuadricBinary.trace {d : ℕ} (x : SingerQuadricBinary.K d) : ZMod 2 :=\n  Algebra.trace (ZMod 2) (SingerQuadricBinary.K d) x\n\nnoncomputable def SingerQuadricBinary.tauH {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Fin (SingerQuadricBinary.length d) → ZMod 2 :=\n  fun i => if SingerQuadricBinary.trace (α ^ (i : ℕ)) = 0 then 1 else 0\n\nnoncomputable def SingerQuadricBinary.tauQ {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Fin (SingerQuadricBinary.length d) → ZMod 2 :=\n  fun i => if SingerQuadricBinary.trace (α ^ (3 * (i : ℕ))) = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the circulant convention $\\operatorname{circ}(v)_{ij}=v_{(i-j)\\bmod n}$. Put $A=\\operatorname{circ}(\\tau_H)$, $M_Q=\\operatorname{circ}(\\tau_Q)$ and $H=(H_z\\mid H_x)=(A\\mid M_QA)$ over $\\mathbb F_2$.",
+      "id": "circulant-check-matrix",
+      "lean_fragment": "noncomputable def SingerQuadricBinary.Hz {d : ℕ} (α : SingerQuadricBinary.K d) :=\n  Matrix.circulant (SingerQuadricBinary.tauH α)\n\nnoncomputable def SingerQuadricBinary.Hx {d : ℕ} (α : SingerQuadricBinary.K d) :=\n  Matrix.circulant (SingerQuadricBinary.tauQ α) * SingerQuadricBinary.Hz α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stabilizer space $\\mathcal S$ is the row space of $H$. The centralizer $\\mathcal C$ consists of the binary pairs $(a,b)$ satisfying $aH_x^{\\mathsf T}=bH_z^{\\mathsf T}$.",
+      "id": "centralizer-and-row-space",
+      "lean_fragment": "abbrev SingerQuadricBinary.Pauli (d : ℕ) :=\n  (Fin (SingerQuadricBinary.length d) → ZMod 2) × (Fin (SingerQuadricBinary.length d) → ZMod 2)\n\nnoncomputable def SingerQuadricBinary.centralizer {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Set (SingerQuadricBinary.Pauli d) :=\n  {v | Matrix.vecMul v.1 (Matrix.transpose (SingerQuadricBinary.Hx α)) =\n       Matrix.vecMul v.2 (Matrix.transpose (SingerQuadricBinary.Hz α))}\n\nnoncomputable def SingerQuadricBinary.stabilizers {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Set (SingerQuadricBinary.Pauli d) :=\n  {v | ∃ c, v = (Matrix.vecMul c (SingerQuadricBinary.Hz α),\n                  Matrix.vecMul c (SingerQuadricBinary.Hx α))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$u=M_Q\\tau_H=\\mathbf{1}$",
+      "id": "all-ones-cross-correlation",
+      "lean_fragment": "    (Matrix.circulant tauQ).mulVec tauH = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Z_iZ_j=(e_i+e_j,0)$ lies in the centralizer $\\mathcal C$ for every pair of distinct positions $i,j$.",
+      "id": "all-distinct-z-pairs",
+      "lean_fragment": "    (∀ i j : Fin (SingerQuadricBinary.length d),\n      i ≠ j → SingerQuadricBinary.zPair i j ∈ centralizer) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $Z_0Z_1$ lies in $\\mathcal C\\setminus\\mathcal S$ and has weight $2$",
+      "id": "fixed-weight-two-witness",
+      "lean_fragment": "    let centralizer := SingerQuadricBinary.centralizer α\n    let stabilizers := SingerQuadricBinary.stabilizers α\n    let witness := SingerQuadricBinary.zPair (d := d) 0 1\n    (Matrix.circulant tauQ).mulVec tauH = 1 ∧\n    (∀ i j : Fin (SingerQuadricBinary.length d),\n      i ≠ j → SingerQuadricBinary.zPair i j ∈ centralizer) ∧\n    (witness ∈ centralizer ∧ witness ∉ stabilizers ∧ SingerQuadricBinary.weight witness = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every element of $\\mathcal C\\setminus\\mathcal S$ has weight at least $2$. Here $e_i$ is the coordinate unit vector at $i$.",
+      "id": "minimum-distance-lower-bound",
+      "lean_fragment": "    ∀ v ∈ centralizer, v ∉ stabilizers → 2 ≤ SingerQuadricBinary.weight v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-edea48ef946ca44c33738c8c1923e691f89473d7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition retains the all-ones correlation and pair commutation claims and expresses exact distance through the specified witness and a universal lower bound.",
+      "credit": "Michel Kulhandjian and Lajos Hanzo introduced the code and Conjecture 24 in arXiv:2610.02392v1. Proposition 23 reports finite checks and the TrureTuring theorem supplies the general analytical formalization.",
+      "motivation": "The exact minimum distance determines the error-detection limit of the binary Singer–quadric code family in every admissible dimension.",
+      "statement": "For every integer $d\\ge 2$ and every primitive element $\\alpha$ of $K=\\mathbb F_{2^{d+1}}$, the binary Singer–quadric code $\\mathcal Q(2,d)$ has $u=M_Q\\tau_H=\\mathbf{1}$ and minimum Pauli distance $2$. More explicitly, $Z_iZ_j=(e_i+e_j,0)$ lies in the centralizer $\\mathcal C$ for every pair of distinct positions $i,j$. The operator $Z_0Z_1$ lies in $\\mathcal C\\setminus\\mathcal S$ and has weight $2$, and every element of $\\mathcal C\\setminus\\mathcal S$ has weight at least $2$. Here $e_i$ is the coordinate unit vector at $i$.",
+      "title": "Kulhandjian–Hanzo Conjecture 24 on the distance of binary Singer–quadric codes"
+    },
+    "zh": {
+      "contribution": "登记命题保留全一互相关和两位置算子的中心化子结论，并以指定见证和普遍下界表达最小距离恰为二。",
+      "credit": "Michel Kulhandjian 和 Lajos Hanzo 在 arXiv:2610.02392v1 中给出构造、有限维数检验及猜想 24。固定 TrureTuring 声明给出一般情形的形式化证明。",
+      "motivation": "所有维数下的精确最小距离刻画了二元 Singer 二次曲面码族的检错能力。",
+      "statement": "对每个整数 $d\\ge 2$ 以及 $K=\\mathbb F_{2^{d+1}}$ 的每个本原元 $\\alpha$，二元 Singer 二次曲面码 $\\mathcal Q(2,d)$ 的互相关向量满足 $u=M_Q\\tau_H=\\mathbf{1}$，且最小 Pauli 距离为 $2$。具体地，对任意两个不同的位置 $i,j$，$Z_iZ_j=(e_i+e_j,0)$ 属于中心化子 $\\mathcal C$。算子 $Z_0Z_1$ 属于 $\\mathcal C\\setminus\\mathcal S$ 且重量为 $2$，而 $\\mathcal C\\setminus\\mathcal S$ 中的每个元素重量至少为 $2$。这里 $e_i$ 是第 $i$ 个坐标的单位向量。",
+      "title": "Kulhandjian–Hanzo 关于二元 Singer 二次曲面码距离的猜想 24"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095706-F183-KulhandjianHanzoBinarySingerQuadricDistance",
+  "review_scope": {
+    "boundary_cases": "At d = 2 the length is seven, and the fixed indices zero and one are distinct. The trace and circulant definitions apply to even and odd dimensions without any d-parity hypothesis.",
+    "correspondence": {
+      "conclusion": "The cross-correlation is all ones, every distinct Z pair commutes with the stabilizers, Z₀Z₁ is a weight-two logical operator, and all logical representatives have weight at least two.",
+      "correspondence": "The two indicators, check blocks, row space, centralizer and weight unfold to the paper's definitions. The explicit witness and the bound express the attained minimum, with the universal commutation consequence retained.",
+      "definitions": "Appendix A gives the finite-field trace indicators and the first-column circulant convention. Section V.A gives H, its row space and centralizer. Section VII.G uses the support across physical positions for Pauli weight.",
+      "hypotheses": "The construction is binary, with integer d ≥ 2 and an arbitrary primitive α in GF(2^(d+1)). Its exact order is the projective length 2^(d+1) − 1.",
+      "reviewer": "site-review-j0ZO1sGiqbacfxVii-WnQw8RusmXeUvA84p6CPellYs",
+      "scope": "The binary claim is §VII.E Conjecture 24. Remark 21 singles out odd d within the same question. The odd-prime d = 2 distance upper and lower bounds in Conjectures 25 and 27 have their own scope.",
+      "source_statement": "arXiv:2610.02392v1, §VII.E, p. 19, Conjecture 24 extending Proposition 23. §X, p. 27, “General-d q = 2 ceiling”."
+    },
+    "dependencies": "The target uses Mathlib finite-field trace and circulants. The proof wrapper uses the fixed TrureTuring result and counts the two support positions.",
+    "domains": "Dimensions and weights are natural numbers, α is in the degree-d+1 binary field, positions lie in Fin n, and check-matrix entries and Pauli coordinates lie in ZMod 2.",
+    "nonvacuity": "The finite field has a cyclic multiplicative group with a generator at every d ≥ 2. The weight-two witness makes the centralizer outside the row space nonempty.",
+    "preparer": "site-publication-edea48ef946ca44c33738c8c1923e691f89473d7",
+    "reviewer": "site-review-j0ZO1sGiqbacfxVii-WnQw8RusmXeUvA84p6CPellYs",
+    "source_sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df",
+    "target_digest": "2be986c17366f7a3b20ac9e880454ed9cbc8818fe655a563630856065d48eb23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Kulhandjian",
+      "Lajos Hanzo"
+    ],
+    "locator": "arXiv:2610.02392v1, §VII.E, p. 19, Conjecture 24 extending Proposition 23. §X, p. 27, “General-d q = 2 ceiling”.",
+    "path": "README.md",
+    "prior_credit": "Kulhandjian and Hanzo introduced the construction and conjecture. Proposition 23 reports the all-ones cross-correlation for d = 2, 3, 4, 5, 6 and exact distance 2 for d = 2, 3, 4.",
+    "revision": "edea48ef946ca44c33738c8c1923e691f89473d7",
+    "sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df"
+  },
+  "source_digest": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df",
+  "sources": {
+    "README.md": {
+      "sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.Trace\nimport Mathlib.LinearAlgebra.Matrix.Circulant\n\n\nopen scoped BigOperators\nopen Matrix\n\nabbrev SingerQuadricBinary.K (d : ℕ) := GaloisField 2 (d + 1)\n\nnoncomputable def SingerQuadricBinary.length (d : ℕ) : ℕ := 2 ^ (d + 1) - 1\n\ninstance (d : ℕ) : NeZero (SingerQuadricBinary.length d) := ⟨by\n  unfold SingerQuadricBinary.length\n  have h : 1 < 2 ^ (d + 1) := Nat.one_lt_pow (by omega) (by omega)\n  omega⟩\n\nnoncomputable def SingerQuadricBinary.trace {d : ℕ} (x : SingerQuadricBinary.K d) : ZMod 2 :=\n  Algebra.trace (ZMod 2) (SingerQuadricBinary.K d) x\n\nnoncomputable def SingerQuadricBinary.tauH {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Fin (SingerQuadricBinary.length d) → ZMod 2 :=\n  fun i => if SingerQuadricBinary.trace (α ^ (i : ℕ)) = 0 then 1 else 0\n\nnoncomputable def SingerQuadricBinary.tauQ {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Fin (SingerQuadricBinary.length d) → ZMod 2 :=\n  fun i => if SingerQuadricBinary.trace (α ^ (3 * (i : ℕ))) = 0 then 1 else 0\n\nnoncomputable def SingerQuadricBinary.Hz {d : ℕ} (α : SingerQuadricBinary.K d) :=\n  Matrix.circulant (SingerQuadricBinary.tauH α)\n\nnoncomputable def SingerQuadricBinary.Hx {d : ℕ} (α : SingerQuadricBinary.K d) :=\n  Matrix.circulant (SingerQuadricBinary.tauQ α) * SingerQuadricBinary.Hz α\n\nabbrev SingerQuadricBinary.Pauli (d : ℕ) :=\n  (Fin (SingerQuadricBinary.length d) → ZMod 2) × (Fin (SingerQuadricBinary.length d) → ZMod 2)\n\nnoncomputable def SingerQuadricBinary.centralizer {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Set (SingerQuadricBinary.Pauli d) :=\n  {v | Matrix.vecMul v.1 (Matrix.transpose (SingerQuadricBinary.Hx α)) =\n       Matrix.vecMul v.2 (Matrix.transpose (SingerQuadricBinary.Hz α))}\n\nnoncomputable def SingerQuadricBinary.stabilizers {d : ℕ} (α : SingerQuadricBinary.K d) :\n    Set (SingerQuadricBinary.Pauli d) :=\n  {v | ∃ c, v = (Matrix.vecMul c (SingerQuadricBinary.Hz α),\n                  Matrix.vecMul c (SingerQuadricBinary.Hx α))}\n\nnoncomputable def SingerQuadricBinary.weight {d : ℕ} (v : SingerQuadricBinary.Pauli d) : ℕ :=\n  (Finset.univ.filter fun i => v.1 i ≠ 0 ∨ v.2 i ≠ 0).card\n\nnoncomputable def SingerQuadricBinary.zPair {d : ℕ} (i j : Fin (SingerQuadricBinary.length d)) :\n    SingerQuadricBinary.Pauli d :=\n  (Pi.single i 1 + Pi.single j 1, 0)\n\n/-- Kulhandjian and Hanzo, arXiv:2610.02392v1, Conjecture 24 and Proposition 23. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ α : SingerQuadricBinary.K d, orderOf α = SingerQuadricBinary.length d →\n    let tauH := SingerQuadricBinary.tauH α\n    let tauQ := SingerQuadricBinary.tauQ α\n    let centralizer := SingerQuadricBinary.centralizer α\n    let stabilizers := SingerQuadricBinary.stabilizers α\n    let witness := SingerQuadricBinary.zPair (d := d) 0 1\n    (Matrix.circulant tauQ).mulVec tauH = 1 ∧\n    (∀ i j : Fin (SingerQuadricBinary.length d),\n      i ≠ j → SingerQuadricBinary.zPair i j ∈ centralizer) ∧\n    (witness ∈ centralizer ∧ witness ∉ stabilizers ∧ SingerQuadricBinary.weight witness = 2) ∧\n    ∀ v ∈ centralizer, v ∉ stabilizers → 2 ≤ SingerQuadricBinary.weight v\n",
+    "state": "preparing",
+    "target_digest": "2be986c17366f7a3b20ac9e880454ed9cbc8818fe655a563630856065d48eb23"
+  },
+  "target_id": "proposition"
+}

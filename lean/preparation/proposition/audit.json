@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 2 the field is GF(8), with seven positions. The target includes odd d as requested, and imposes no coprimality condition on 3 and n.",
+      "clause": "binary-field-and-primitive-element",
+      "conclusion": "The four conjuncts apply to the same binary code at each admitted dimension and primitive input.",
+      "definitions": "The field alias is GaloisField 2 (d + 1), and length d is 2^(d+1) − 1, the projective length at q = 2.",
+      "dependencies": "Mathlib GaloisField, orderOf and Fin provide the field, exact order and position type. No particular primitive polynomial is needed.",
+      "hypotheses": "The condition orderOf α = length d specifies a generator of the finite field multiplicative group, whose cardinality is length d.",
+      "nonvacuity": "The multiplicative group of each such finite field is cyclic of order n and has a generator. The dimension and primitive-element hypotheses are simultaneously satisfiable.",
+      "quantifiers": "Conjecture 24 extends Proposition 23 to every integer dimension d ≥ 2. Appendix A takes a primitive α as an arbitrary construction input.",
+      "scope_and_credit": "Appendix A on page 27 specifies the construction inputs. Conjecture 24 and Remark 21 on page 19 supply the dimension scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies at index zero and across the wraparound of 3i. Cubing need not permute the field units.",
+      "clause": "trace-indicators",
+      "conclusion": "The two Lean vectors therefore encode the paper's trace-zero hyperplane and formal-quadric indicators with the same indexing.",
+      "definitions": "Algebra.trace (ZMod 2) is the field trace. The conditional indicators return 1 for trace zero and 0 for its complement.",
+      "dependencies": "The finite-field trace import supplies the algebra trace, and the generator order justifies dropping the explicit modular reduction from the exponent.",
+      "hypotheses": "At even q = 2 Appendix A sets ξ = q + 1 = 3. Since α has order n, α^(3i) agrees with the power whose exponent is reduced modulo n.",
+      "nonvacuity": "There are at least seven positions. Trace takes both binary values on field units since its two fibers in the field have size 2^d and omission of zero leaves both nonempty.",
+      "quantifiers": "For every admitted d and α, the two indicators are defined at every index of Fin (length d).",
+      "scope_and_credit": "Appendix A steps 1–3 on page 27 and §V.A on page 11 specify these indicators for Kulhandjian and Hanzo's construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column is the indicator because subtracting column zero leaves the row index. Subtraction wraps at the first row as required.",
+      "clause": "circulant-check-matrix",
+      "conclusion": "The pair of Lean blocks determines exactly the concatenated check matrix used in the paper's construction.",
+      "definitions": "Matrix.circulant takes the entry at i − j in Fin n. The first block is A and the second block is the ordered matrix product M_Q A.",
+      "dependencies": "The Mathlib circulant entry formula and Fin modular subtraction implement Appendix A's convention. The multiplication is ordinary matrix multiplication.",
+      "hypotheses": "The nonzero length instance supplies cyclic subtraction on the position type. Entries and the matrix product use ZMod 2.",
+      "nonvacuity": "At d = 2 these definitions give two concrete seven-by-seven matrices, hence a seven-by-fourteen check matrix.",
+      "quantifiers": "The two check blocks are defined for each primitive α and at every row and column in the same length-n position type.",
+      "scope_and_credit": "Appendix A step 4 on page 28 gives i − j and §V.A step 3 on page 11 gives the check block order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero pair satisfies the centralizer equation and is represented in the row space by the zero coefficient vector.",
+      "clause": "centralizer-and-row-space",
+      "conclusion": "Lean membership in the two sets expresses respectively the commutation condition and membership in the stabilizer row space.",
+      "definitions": "Matrix.vecMul by a transposed block pairs a row vector with each stabilizer row. A common coefficient vector forms a row combination of the concatenated matrix.",
+      "dependencies": "The matrix vector multiplication and transpose definitions give coordinate equality, and no independence assumption is made on the check rows.",
+      "hypotheses": "The blocks use the paper's order H_z followed by H_x, so the centralizer condition pairs the first component with H_x and the second with H_z.",
+      "nonvacuity": "Both sets contain zero for every input. The separate fixed witness establishes that their set difference is nonempty.",
+      "quantifiers": "Centralizer membership ranges over all binary pairs. Stabilizer membership allows every binary vector of row coefficients.",
+      "scope_and_credit": "Section V.A step 4 on page 11 gives both spaces and cites the isotropy result for the canonical construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 23 lists numerical cross-correlation checks at dimensions 2 through 6. The target continues the equality through both dimension parities.",
+      "clause": "all-ones-cross-correlation",
+      "conclusion": "This is the exact all-ones equality. Since the first column of H_x is u and H_x is circulant, it also gives the all-ones check block.",
+      "definitions": "Matrix.circulant tauQ is M_Q. Applying mulVec to tauH gives u, and 1 in the function type is the constant binary-one vector.",
+      "dependencies": "The statement uses Mathlib circulants and matrix-vector multiplication. The pinned proof expands the field trace and evaluates finite-field power sums.",
+      "hypotheses": "The indicators and matrix entries are over ZMod 2, so equality in this type implements the reduction modulo two printed in Proposition 23.",
+      "nonvacuity": "Positive length and the available primitive generators give actual entries for every d ≥ 2 where the equality can be tested.",
+      "quantifiers": "The equality holds pointwise over all n positions for each admissible d and each primitive α.",
+      "scope_and_credit": "Proposition 23 and Conjecture 24 on page 19 give the claim and its scope. Section X on page 27 asks for its analytical settlement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and the final index are allowed as a pair. If the two indices coincide, the two unit vectors cancel in characteristic two.",
+      "clause": "all-distinct-z-pairs",
+      "conclusion": "This conjunct gives membership in the centralizer for every such pair, using the same code as the correlation statement.",
+      "definitions": "The zPair definition adds Pi.single unit vectors at i and j in the first component and takes zero in the second.",
+      "dependencies": "The two selected rows of the transposed all-ones H_x contribute equal binary-one vectors to the centralizer equation. Their sum is zero in ZMod 2.",
+      "hypotheses": "The hypothesis i ≠ j makes the two coordinates distinct, as in Proposition 23. There is no restriction to neighboring positions.",
+      "nonvacuity": "With n ≥ 7 there are distinct pairs in every admissible case, including the separate pair at positions zero and one.",
+      "quantifiers": "Both indices independently range over Fin n and the implication restricts the conclusion to distinct positions.",
+      "scope_and_credit": "The all-pairs centralizer consequence is stated in Proposition 23. The TrureTuring theorem also proves nonmembership in the row space for every such pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admitted dimension the two indices are distinct in Fin 7. The paper reports the row-space exclusion by exhaustive search at d = 2, 3, 4.",
+      "clause": "fixed-weight-two-witness",
+      "conclusion": "The witness conjunct requires centralizer membership, stabilizer nonmembership and weight exactly two, supplying attainment of the distance ceiling.",
+      "definitions": "The witness is zPair 0 1, so its first component has a unit at both indicated positions and its second component vanishes.",
+      "dependencies": "Pi.single gives the two-coordinate support. The pinned result specializes its universal pair conclusion to these distinct indices, and the wrapper counts the support.",
+      "hypotheses": "The dimension bound gives n ≥ 7, so the Fin numerals zero and one represent different physical positions without wraparound.",
+      "nonvacuity": "For every admissible d and α the explicit pair has precisely two nonzero coordinates in its first component, so it supplies a Pauli of weight two.",
+      "quantifiers": "For every allowed dimension and generator the indices of the requested witness are the same two positions zero and one in that presentation.",
+      "scope_and_credit": "Proposition 23 on page 19 names the fixed witness explicitly. Its extension is part of Conjecture 24, and the analytical proof is credited to the pinned upstream declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument includes vectors with mixed components at a single position and applies already when d = 2.",
+      "clause": "minimum-distance-lower-bound",
+      "conclusion": "The bound excludes logical weights zero and one. Together with the fixed weight-two witness it yields the attained minimum equal to two.",
+      "definitions": "Weight is the cardinality of positions where at least one component is nonzero, so a Pauli supported on both components at one index counts once.",
+      "dependencies": "The pinned proof uses its small-support lemma to show that the only centralizer element of weight at most one is zero, and shows zero is a stabilizer.",
+      "hypotheses": "The two membership conditions give the exact domain of the minimum in §V.A. In particular the zero pair is in the row space.",
+      "nonvacuity": "The preceding fixed witness belongs to the set being minimized, and thus the bound concerns a nonempty set in every admissible case.",
+      "quantifiers": "For each admitted dimension and primitive generator the Lean universal quantifier covers every Pauli pair in the centralizer outside the row space.",
+      "scope_and_credit": "The minimum is defined in §V.A on page 11, and the position-based weight is stated in §VII.G on page 19. Conjecture 24 extends the numerical distance result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37b7e4fb3950e4a6aceb0fc03530532780f09bd0064f785770306d2d2d0f6418",
+  "repository": "lean4human/L4H-20261209-095706-F183-KulhandjianHanzoBinarySingerQuadricDistance",
+  "reviewer_operation": "site-review-j0ZO1sGiqbacfxVii-WnQw8RusmXeUvA84p6CPellYs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv:2610.02392v1 §VII.E, p. 19 extends the conclusions of Proposition 23 to every d ≥ 2. Appendix A treats the primitive generator as an input. The trace indicators, modular circulants and check blocks are accounted for, as are both membership tests, the all-ones correlation, the universal commutation claim, the specific weight-two witness and the lower bound needed for the exact minimum. Remark 21 and §X refer to the same binary question. The odd-prime flagship statements have distinct hypotheses and conclusions. The paper's finite checks and the later pinned formal proof have separate credit.",
+  "source_digest": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df",
+  "target_id": "proposition"
+}
