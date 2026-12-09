@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095706-F183-KulhandjianHanzoBinarySingerQuadricDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$ and every primitive element $\\alpha$ of $K=\\mathbb F_{2^{d+1}}$, the binary Singer–quadric code $\\mathcal Q(2,d)$ has $u=M_Q\\tau_H=\\mathbf{1}$ and minimum Pauli distance $2$. More explicitly, $Z_iZ_j=(e_i+e_j,0)$ lies in the centralizer $\\mathcal C$ for every pair of distinct positions $i,j$. The operator $Z_0Z_1$ lies in $\\mathcal C\\setminus\\mathcal S$ and has weight $2$, and every element of $\\mathcal C\\setminus\\mathcal S$ has weight at least $2$. Here $e_i$ is the coordinate unit vector at $i$.",
+          "title": "Kulhandjian–Hanzo Conjecture 24 on the distance of binary Singer–quadric codes",
+          "value": "An exact distance of 2 in every dimension establishes the error-detection limit of the binary Singer–quadric family."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$ 以及 $K=\\mathbb F_{2^{d+1}}$ 的每个本原元 $\\alpha$，二元 Singer 二次曲面码 $\\mathcal Q(2,d)$ 的互相关向量满足 $u=M_Q\\tau_H=\\mathbf{1}$，且最小 Pauli 距离为 $2$。具体地，对任意两个不同的位置 $i,j$，$Z_iZ_j=(e_i+e_j,0)$ 属于中心化子 $\\mathcal C$。算子 $Z_0Z_1$ 属于 $\\mathcal C\\setminus\\mathcal S$ 且重量为 $2$，而 $\\mathcal C\\setminus\\mathcal S$ 中的每个元素重量至少为 $2$。这里 $e_i$ 是第 $i$ 个坐标的单位向量。",
+          "title": "Kulhandjian–Hanzo 关于二元 Singer 二次曲面码距离的猜想 24",
+          "value": "确定所有维数下的最小距离都为 2，可刻画二元 Singer 二次曲面码族的检错能力上限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Kulhandjian",
+          "Lajos Hanzo"
+        ],
+        "locator": "arXiv:2610.02392v1, §VII.E, p. 19, Conjecture 24 extending Proposition 23. §X, p. 27, “General-d q = 2 ceiling”.",
+        "path": "README.md",
+        "prior_credit": "Kulhandjian and Hanzo introduced the construction and conjecture. Proposition 23 reports the all-ones cross-correlation for d = 2, 3, 4, 5, 6 and exact distance 2 for d = 2, 3, 4.",
+        "revision": "edea48ef946ca44c33738c8c1923e691f89473d7",
+        "sha256": "9c6cc7d45c8be99d9fecb670f5f2ea1e82055ec120822ca292efd17a5eddf5df"
+      },
+      "state": "preparing",
+      "target_digest": "2be986c17366f7a3b20ac9e880454ed9cbc8818fe655a563630856065d48eb23"
+    }
+  }
 }
